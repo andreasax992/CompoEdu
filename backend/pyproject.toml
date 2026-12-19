@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compoedu"
+version = "0.4.0"
+description = "CompoEdu: composición musical pedagógica asistida por IA (backend y modelo musical)"
+requires-python = ">=3.11"
+# El modelo musical interno usa solo la biblioteca estándar a propósito:
+# debe poder importarse y probarse sin FastAPI, sin IA y sin red.
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["compoedu*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
