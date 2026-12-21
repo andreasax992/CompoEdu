@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compoedu"
+version = "0.6.1"
+description = "CompoEdu: composición musical pedagógica asistida por IA (backend y modelo musical)"
+requires-python = ">=3.11"
+# El modelo, las restricciones y los validadores usan solo la biblioteca estándar a propósito:
+# deben poder importarse y probarse sin FastAPI, sin IA y sin red.
+# defusedxml: el importador MusicXML lee archivos ajenos y no debe ser vulnerable a entidades XML maliciosas.
+dependencies = ["defusedxml>=0.7", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+
+[project.optional-dependencies]
+# music21: verificador INDEPENDIENTE del MusicXML exportado (las pruebas se omiten si falta)
+dev = ["pytest>=8", "music21>=9", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["compoedu*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompoEdu · Composición pedagógica</title>
+<style>
+:root{--bg:#f4f5f7;--panel:#fff;--ink:#17202b;--muted:#697586;--line:#e2e6eb;--accent:#245b66;--accent2:#dcebed;--good:#24734d;--warn:#946200;--bad:#a43b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:66px;background:#172b32;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.brand{font-size:20px;font-weight:750;letter-spacing:.2px}.brand span{color:#9bc5c8}.topnote{font-size:12px;color:#c4d2d5}
+.shell{max-width:1450px;margin:22px auto;padding:0 20px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}
+nav,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+nav{padding:16px;height:max-content;position:sticky;top:15px}
+.navtitle{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;margin:8px 8px 12px}
+.navitem{padding:11px 12px;border-radius:8px;color:#45515f;cursor:pointer;margin:3px 0}
+.navitem.active{background:var(--accent2);color:var(--accent);font-weight:700}
+main{min-width:0}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;margin:3px 0 18px;gap:12px}
+h1{font-size:25px;margin:0 0 4px;letter-spacing:-.5px}h2{font-size:16px;margin:0 0 14px}h3{font-size:13px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;font:600 12px inherit;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:hover{filter:brightness(.97)}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px}
+.panel{padding:18px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:block;color:#4c5866;font-size:12px;font-weight:650;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #d6dce3;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);font:13px inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px #245b6618}
+textarea{min-height:84px;resize:vertical}.field{min-width:0}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:#4e5967;background:#fff;cursor:pointer}.pill.on{background:var(--accent2);border-color:#9bbdc1;color:var(--accent);font-weight:700}
+.notice{padding:11px 12px;border-radius:8px;background:#f0f5f5;color:#36585e;font-size:12px}
+.score{overflow:auto;border:1px solid var(--line);border-radius:9px;background:#fff;padding:18px;min-height:155px}
+.staff{height:83px;position:relative;min-width:600px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 15px,#65717b 15px,#65717b 16px)}
+.notes{position:absolute;inset:0;display:flex;align-items:flex-start;padding-left:34px;gap:23px}
+.note{position:relative;width:24px;height:80px;flex:0 0 24px}
+.head{position:absolute;width:15px;height:10px;border:1.7px solid #18232c;border-radius:50%;transform:rotate(-18deg);background:#fff;left:2px}
+.stem{position:absolute;width:1.5px;height:30px;background:#18232c;left:16px;top:-20px}
+.note small{position:absolute;top:48px;left:-4px;font-size:10px;color:#586574;white-space:nowrap}
+.melodytext{font-family:Georgia,serif;font-size:14px;color:#27323b;white-space:nowrap;margin-top:8px}
+.status{font-size:12px;padding:8px 10px;border-radius:7px;background:#f3f5f7;color:#52606d;margin-top:10px}
+.status.good{background:#edf7f0;color:var(--good)}.status.warn{background:#fff6e5;color:var(--warn)}.status.bad{background:#fff0f0;color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:650}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:20px}
+.hidden{display:none!important}.tag{font-size:10px;border-radius:5px;background:#eef1f4;padding:3px 6px;color:#5a6673}
+@media(max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.navtitle{display:none}.navitem{white-space:nowrap}.layout{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:0 15px}.shell{padding:0 10px;margin:12px auto}.grid,.grid3{grid-template-columns:1fr}.pagehead{display:block}.actions{margin-top:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Compo<span>Edu</span></div><div class="topnote">ESTUDIO DE COMPOSICIÓN PEDAGÓGICA · VERSIÓN 0.1</div></header>
+<div class="shell">
+<nav>
+ <div class="navtitle">ESPACIO DE TRABAJO</div>
+ <div class="navitem active" data-tab="compose">✦ Nueva composición</div>
+ <div class="navitem" data-tab="library">▤ Biblioteca</div>
+ <div class="navitem" data-tab="curriculum">▦ Configuración curricular</div>
+ <div class="navitem" data-tab="settings">⚙ Ajustes</div>
+</nav>
+<main>
+<section id="compose">
+ <div class="pagehead"><div><h1>Nueva composición</h1><div class="sub">Define las condiciones didácticas y musicales de tu canción.</div></div><div class="actions"><button id="newBtn">Nueva</button><button id="saveBtn">Guardar proyecto</button></div></div>
+ <div class="layout">
+ <div>
+  <div class="panel">
+   <h2>01 · Modalidad de composición</h2>
+   <div class="pills" id="modePills">
+    <button class="pill on" data-mode="both">Música + letra</button><button class="pill" data-mode="music">Música a partir de letra</button><button class="pill" data-mode="lyrics">Letra a partir de música</button>
+   </div>
+   <div class="grid" style="margin-top:15px">
+    <div class="field"><label for="level">Nivel educativo</label><select id="level"><option>1.º de Grado Elemental</option><option>2.º de Grado Elemental</option><option>3.º de Grado Elemental</option><option>4.º de Grado Elemental</option><option>1.º de Grado Profesional</option><option>2.º de Grado Profesional</option><option>Personalizado</option></select></div>
+    <div class="field"><label for="term">Temporalización</label><select id="term"><option>Primer trimestre</option><option>Segundo trimestre</option><option>Tercer trimestre</option><option>Curso completo</option><option>No aplicable</option></select></div>
+    <div class="field"><label for="language">Idioma</label><select id="language"><option>Castellano</option><option>Gallego</option><option>Bilingüe</option></select></div>
+    <div class="field"><label for="voices">Textura / voces</label><select id="voices"><option>Una voz</option><option>Dos voces</option><option>Tres voces</option><option>Canon</option><option>Pregunta-respuesta</option><option>Melodía y acompañamiento</option></select></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>02 · Parámetros musicales</h2>
+   <div class="grid3">
+    <div class="field"><label for="meter">Compás</label><select id="meter"><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4" selected>4/4</option><option value="6/8">6/8</option><option value="9/8">9/8</option><option value="12/8">12/8</option><option value="custom">Personalizado</option></select></div>
+    <div class="field"><label for="key">Tonalidad</label><select id="key"><option>Do mayor</option><option>Sol mayor</option><option>Re mayor</option><option>La mayor</option><option>Fa mayor</option><option>Sib mayor</option><option>La menor</option><option>Mi menor</option><option>Re menor</option><option>Personalizada</option></select></div>
+    <div class="field"><label for="tempo">Tempo (BPM)</label><input id="tempo" type="number" min="30" max="240" value="100"></div>
+    <div class="field"><label for="bars">Número de compases</label><input id="bars" type="number" min="2" max="128" value="8"></div>
+    <div class="field"><label for="range">Ámbito melódico</label><select id="range"><option>Do4–Sol4</option><option>Do4–Do5</option><option>Sol3–Re5</option><option>Personalizado</option></select></div>
+    <div class="field"><label for="form">Estructura</label><select id="form"><option>Libre</option><option>A</option><option>AB</option><option>ABA</option><option>Estrofa y estribillo</option><option>Pregunta-respuesta</option></select></div>
+   </div>
+   <div style="margin-top:14px"><label>Figuraciones permitidas · catálogo abierto</label><input id="rhythms" placeholder="Ej.: negras, corcheas, tresillos, silencios..."><div class="hint">No hay una lista cerrada. Escribe una consigna o deja el campo vacío para no imponer restricciones rítmicas.</div></div>
+   <div class="grid" style="margin-top:12px">
+    <div class="field"><label for="intervals">Intervalos permitidos</label><input id="intervals" placeholder="Ej.: 2.ª y 3.ª mayores y menores"></div>
+    <div class="field"><label for="direction">Dirección melódica</label><select id="direction"><option>Ascendente y descendente</option><option>Solo ascendente</option><option>Solo descendente</option><option>Predominio de movimiento conjunto</option></select></div>
+   </div>
+   <div style="margin-top:12px"><label for="extra">Otras restricciones musicales</label><textarea id="extra" placeholder="Notas iniciales/finales, grados permitidos, síncopas, acompañamiento, cadencias, articulaciones..."></textarea></div>
+  </div>
+  <div class="panel">
+   <h2>03 · Letra y consigna creativa</h2>
+   <div class="field"><label for="lyrics">Letra proporcionada (si procede)</label><textarea id="lyrics" placeholder="Escribe aquí la letra que quieres musicalizar. Puedes separar versos con saltos de línea."></textarea></div>
+   <div class="field" style="margin-top:12px"><label for="prompt">Consigna para la composición</label><textarea id="prompt" placeholder="Describe la temática, el carácter, el objetivo didáctico, el vocabulario, las rimas y cualquier otra indicación..."></textarea></div>
+   <div class="notice" style="margin-top:12px">La generación automática de IA se conectará en una siguiente iteración mediante un proveedor de modelos. Esta versión permite probar el flujo de trabajo y generar una propuesta musical de demostración reproducible.</div>
+  </div>
+ </div>
+ <div>
+  <div class="panel">
+   <h2>04 · Vista previa musical</h2>
+   <div class="score" id="score"><div class="sub">Todavía no hay una composición. Genera una propuesta para visualizar la melodía.</div></div>
+   <div class="actions" style="margin-top:12px"><button class="primary" id="generateBtn">Generar propuesta musical</button><button id="playBtn">▶ Reproducir</button></div>
+   <div id="genStatus" class="status">Pendiente de generación.</div>
+  </div>
+  <div class="panel">
+   <h2>05 · Validación</h2>
+   <div id="validation" class="status">La validación estará disponible después de generar una propuesta.</div>
+   <div class="hint">La comprobación actual verifica parámetros básicos y estructura de exportación. La validación lingüística y prosódica avanzada está pendiente de implementar.</div>
+  </div>
+  <div class="panel">
+   <h2>06 · Exportación</h2>
+   <div class="actions"><button class="primary" id="xmlBtn">Exportar MusicXML</button><button id="jsonBtn">Exportar proyecto JSON</button></div>
+   <div class="hint">MusicXML es un formato de intercambio editable que Sibelius puede importar. Comprueba el resultado en Sibelius antes de utilizarlo profesionalmente.</div>
+  </div>
+ </div>
+ </div>
+</section>
+<section id="library" class="hidden">
+ <div class="pagehead"><div><h1>Biblioteca</h1><div class="sub">Proyectos guardados en este navegador.</div></div><button id="refreshLibrary">Actualizar</button></div>
+ <div class="panel"><div id="libraryList" class="sub">Todavía no hay proyectos guardados.</div></div>
+</section>
+<section id="curriculum" class="hidden">
+ <div class="pagehead"><div><h1>Configuración curricular</h1><div class="sub">Plantillas editables por nivel y trimestre.</div></div></div>
+ <div class="panel">
+  <h2>Plantilla de contenidos</h2>
+  <div class="grid">
+   <div class="field"><label for="curLevel">Nivel</label><select id="curLevel"><option>1.º de Grado Elemental</option><option>2.º de Grado Elemental</option><option>3.º de Grado Elemental</option><option>4.º de Grado Elemental</option><option>1.º de Grado Profesional</option><option>2.º de Grado Profesional</option><option>Personalizado</option></select></div>
+   <div class="field"><label for="curTerm">Trimestre</label><select id="curTerm"><option>Primer trimestre</option><option>Segundo trimestre</option><option>Tercer trimestre</option><option>Curso completo</option></select></div>
+  </div>
+  <div class="field" style="margin-top:12px"><label for="curContent">Contenidos y restricciones por defecto</label><textarea id="curContent" placeholder="Especifica figuraciones, intervalos, tonalidades, compases, ámbito, objetivos..."></textarea></div>
+  <button class="primary" id="saveCurriculum" style="margin-top:10px">Guardar plantilla</button><div id="curStatus" class="status">Las plantillas se guardan localmente.</div>
+ </div>
+</section>
+<section id="settings" class="hidden">
+ <div class="pagehead"><div><h1>Ajustes</h1><div class="sub">Preferencias y estado de los servicios.</div></div></div>
+ <div class="panel"><h2>Almacenamiento</h2><p class="sub">Guardado local: disponible en este navegador mediante almacenamiento del dispositivo.</p><p class="sub">Sincronización en la nube: no conectada. Requiere configurar un servicio de autenticación y base de datos.</p><h2 style="margin-top:22px">Inteligencia artificial</h2><p class="sub">Proveedor generativo: pendiente de conexión. No se envían consignas a ningún servicio externo en esta versión.</p><h2 style="margin-top:22px">Compatibilidad</h2><p class="sub">Exportación MusicXML básica: disponible. Importación y comprobación final en Sibelius: requiere prueba externa con la instalación del usuario.</p><span class="tag">CompoEdu v0.1 · prototipo funcional</span></div>
+</section>
+<footer>CompoEdu · Herramienta de composición pedagógica · Versión inicial</footer>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='both', composition=null, audioCtx=null, saved=[];
+const fields=['level','term','language','voices','meter','key','tempo','bars','range','form','rhythms','intervals','direction','extra','lyrics','prompt'];
+function values(){let o={};fields.forEach(k=>o[k]=$(k).value);o.mode=mode;return o}
+document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x===n));['compose','library','curriculum','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==n.dataset.tab));if(n.dataset.tab==='library')renderLibrary()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));$('lyrics').placeholder=mode==='music'?'Introduce la letra que quieres musicalizar.':'Letra proporcionada (opcional).'});
+function scaleFor(key){let minor=key.toLowerCase().includes('menor');let root=key.split(' ')[0];let roots={'Do':60,'Sol':67,'Re':62,'La':69,'Fa':65,'Sib':70,'Mi':64};let base=roots[root]||60;let intervals=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];return intervals.map(x=>base+x)}
+function makeComposition(){
+ let v=values(), bars=Math.max(2,Math.min(32,parseInt(v.bars)||8)), beats=({'2/4':2,'3/4':3,'4/4':4,'6/8':6,'9/8':9,'12/8':12})[v.meter]||4;
+ let scale=scaleFor(v.key), notes=[], total=bars*beats, pos=0, prev=2;
+ // Demonstration generator: quarter-note melody, constrained to selected scale and approximate range.
+ for(let i=0;i<total;i++){let step=[0,1,2,3,2,1,4,2][i%8];let idx=Math.max(0,Math.min(6,prev+(step===4?2:step===3?1:step===0?-1:step===1?0:step===2?1:0)));if(v.direction==='Solo ascendente')idx=Math.min(6,Math.floor(i/Math.max(1,total/7)));if(v.direction==='Solo descendente')idx=Math.max(0,6-Math.floor(i/Math.max(1,total/7)));prev=idx;notes.push({midi:scale[idx],dur:1,beat:i%beats,bar:Math.floor(i/beats),name:['C','D','E','F','G','A','B'][idx]});}
+ let lyric=v.lyrics.trim();let words=lyric?lyric.replace(/\n/g,' ').split(/\s+/):[];composition={v,notes,bars,beats,words,created:new Date().toISOString()};
+ return composition;
+}
+function renderScore(c){
+ let staff=document.createElement('div');staff.className='staff';let wrap=document.createElement('div');wrap.className='notes';
+ c.notes.slice(0,Math.min(24,c.notes.length)).forEach((n,i)=>{let el=document.createElement('div');el.className='note';let head=document.createElement('div');head.className='head';head.style.top=(54-(n.midi-60)*4)+'px';let stem=document.createElement('div');stem.className='stem';let sm=document.createElement('small');sm.textContent=['Do','Re','Mi','Fa','Sol','La','Si'][n.midi%12===0?0:({2:1,4:2,5:3,7:4,9:5,11:6}[n.midi%12]??0)];el.append(head,stem,sm);wrap.append(el)});staff.append(wrap);$('score').innerHTML='';$('score').append(staff);let txt=document.createElement('div');txt.className='melodytext';txt.textContent=c.notes.slice(0,16).map(n=>n.name).join(' · ')+' · …';$('score').append(txt);let lyric=document.createElement('div');lyric.className='hint';lyric.textContent=c.words.length?'Texto introducido: '+c.words.join(' '):'Sin letra asignada todavía.';$('score').append(lyric);
+}
+function validate(c){
+ let errors=[];if(c.notes.length!==c.bars*c.beats)errors.push('La duración de la propuesta no coincide con la extensión configurada.');if(!Number.isFinite(+c.v.tempo)||c.v.tempo<30||c.v.tempo>240)errors.push('El tempo debe estar entre 30 y 240 BPM.');if(c.v.level==='Personalizado'&&!c.v.prompt.trim())errors.push('En nivel personalizado, concreta el contexto u objetivo en la consigna.');if(c.v.rhythms.trim())errors.push('La consigna rítmica está registrada, pero el generador de demostración aún no interpreta restricciones rítmicas avanzadas.');return errors;
+}
+$('generateBtn').onclick=()=>{composition=makeComposition();renderScore(composition);let e=validate(composition);$('genStatus').textContent='Propuesta de demostración generada. No es una composición de IA.';$('genStatus').className='status warn';$('validation').textContent=e.length?'Advertencias: '+e.join(' '):'Comprobaciones estructurales básicas superadas. Prosodia, armonía y restricciones avanzadas todavía no están certificadas.';$('validation').className='status '+(e.length?'warn':'good')};
+$('playBtn').onclick=()=>{if(!composition){$('genStatus').textContent='Genera primero una propuesta.';return}try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let now=audioCtx.currentTime;composition.notes.forEach((n,i)=>{let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=440*Math.pow(2,(n.midi-69)/12);gain.gain.setValueAtTime(.0001,now+i*60/composition.v.tempo);gain.gain.exponentialRampToValueAtTime(.12,now+i*60/composition.v.tempo+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+i*60/composition.v.tempo+.45);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+i*60/composition.v.tempo);osc.stop(now+i*60/composition.v.tempo+.48)});$('genStatus').textContent='Reproduciendo melodía de demostración.';$('genStatus').className='status good'}catch(e){$('genStatus').textContent='No se pudo iniciar el audio en este navegador.'}};
+function xmlEscape(s){return String(s).replace(/[<>&'"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]))}
+function musicXML(c){
+ let stepMap={0:'C',1:'C',2:'D',3:'D',4:'E',5:'F',6:'F',7:'G',8:'G',9:'A',10:'A',11:'B'};
+ let alterMap={1:1,3:1,6:1,8:1,10:1};
+ let fifths={'Do mayor':0,'Sol mayor':1,'Re mayor':2,'La mayor':3,'Fa mayor':-1,'Sib mayor':-2,'La menor':0,'Mi menor':1,'Re menor':-1};
+ let divisions=1, measures='';
+ for(let b=0;b<c.bars;b++){let body='';for(let j=0;j<c.beats;j++){let n=c.notes[b*c.beats+j],pc=((n.midi%12)+12)%12,oct=Math.floor(n.midi/12)-1,step=stepMap[pc],alter=alterMap[pc]||0;body+=`<note><pitch><step>${step}</step>${alter?`<alter>${alter}</alter>`:''}<octave>${oct}</octave></pitch><duration>1</duration><type>quarter</type></note>`}
+ let attrs=b===0?`<attributes><divisions>${divisions}</divisions><key><fifths>${fifths[c.v.key]??0}</fifths><mode>${c.v.key.toLowerCase().includes('menor')?'minor':'major'}</mode></key><time><beats>${c.beats}</beats><beat-type>${c.v.meter==='6/8'?8:c.v.meter==='9/8'?8:c.v.meter==='12/8'?8:4}</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>`:'';let tempo=b===0?`<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${xmlEscape(c.v.tempo)}</per-minute></metronome></direction-type><sound tempo="${xmlEscape(c.v.tempo)}"/></direction>`:'';measures+=`<measure number="${b+1}">${attrs}${tempo}${body}</measure>`}
+ return `<?xml version="1.0" encoding="UTF-8" standalone="no"?><score-partwise version="4.0"><work><work-title>${xmlEscape(c.v.prompt||'Composición CompoEdu')}</work-title></work><identification><creator type="composer">CompoEdu</creator><encoding><software>CompoEdu 0.1</software></encoding></identification><part-list><score-part id="P1"><part-name>Melodía</part-name></score-part></part-list><part id="P1">${measures}</part></score-partwise>`;
+}
+function download(name,data,type){let blob=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('xmlBtn').onclick=()=>{if(!composition){alert('Genera primero una propuesta.');return}download('compoedu-partitura.musicxml',musicXML(composition),'application/vnd.recordare.musicxml+xml')};
+$('jsonBtn').onclick=()=>{download('compoedu-proyecto.json',JSON.stringify(composition||values(),null,2),'application/json')};
+function getSaved(){try{return JSON.parse(localStorage.getItem('compoedu_projects')||'[]')}catch{return []}}
+$('saveBtn').onclick=()=>{let data=composition||{v:values(),notes:[],created:new Date().toISOString()};let name=prompt('Nombre del proyecto:',data.v.prompt?.slice(0,45)||'Nueva composición');if(name===null)return;data.name=name;let arr=getSaved();arr.unshift(data);localStorage.setItem('compoedu_projects',JSON.stringify(arr));alert('Proyecto guardado en este navegador.')};
+function renderLibrary(){let arr=getSaved();$('libraryList').innerHTML='';if(!arr.length){$('libraryList').textContent='Todavía no hay proyectos guardados.';return}let table=document.createElement('table');table.innerHTML='<thead><tr><th>Proyecto</th><th>Nivel</th><th>Idioma</th><th>Fecha</th><th></th></tr></thead>';let tb=document.createElement('tbody');arr.forEach((x,i)=>{let tr=document.createElement('tr');[x.name||'Sin título',x.v?.level||'—',x.v?.language||'—',new Date(x.created).toLocaleDateString()].forEach(t=>{let td=document.createElement('td');td.textContent=t;tr.append(td)});let td=document.createElement('td'),btn=document.createElement('button');btn.textContent='Abrir';btn.onclick=()=>{composition=x;fields.forEach(k=>{if(x.v?.[k]!==undefined)$(k).value=x.v[k]});mode=x.v?.mode||'both';renderScore(x);document.querySelector('[data-tab="compose"]').click()};td.append(btn);tr.append(td);tb.append(tr)});table.append(tb);$('libraryList').append(table)}
+$('refreshLibrary').onclick=renderLibrary;
+$('saveCurriculum').onclick=()=>{let key=$('curLevel').value+'|'+$('curTerm').value;let obj=JSON.parse(localStorage.getItem('compoedu_curriculum')||'{}');obj[key]=$('curContent').value;localStorage.setItem('compoedu_curriculum',JSON.stringify(obj));$('curStatus').textContent='Plantilla guardada: '+key;$('curStatus').className='status good'};
+$('newBtn').onclick=()=>{if(confirm('¿Iniciar una composición nueva? Se perderán los cambios no guardados.')){composition=null;fields.forEach(k=>{if(k==='bars')$(k).value=8;else if(k==='tempo')$(k).value=100;else $(k).value=''});$('score').innerHTML='<div class="sub">Todavía no hay una composición.</div>';$('validation').textContent='Pendiente.'}};
+</script>
+</body></html>

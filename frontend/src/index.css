@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-ink font-sans text-sm; margin: 0; }
+
+@layer components {
+  .panel { @apply bg-white border border-line rounded-xl p-4 shadow-sm; }
+  .panel-title { @apply text-[15px] font-semibold mb-3 flex items-center gap-2; }
+  .label { @apply block text-xs font-semibold text-slate-600 mb-1; }
+  .input { @apply w-full border border-slate-300 rounded-md px-2.5 py-2 bg-white text-ink text-[13px] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/25 disabled:bg-slate-100 disabled:text-slate-400; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 border border-slate-300 bg-white rounded-md px-3 py-2 text-xs font-semibold text-ink hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white; }
+  .btn-primary { @apply bg-accent border-accent text-white hover:bg-accent-dark disabled:hover:bg-accent; }
+  .btn-danger { @apply border-bad text-bad hover:bg-red-50; }
+  .chip { @apply inline-flex items-center border border-line rounded-full px-2.5 py-1 text-[11px] text-slate-600 bg-white hover:bg-accent-soft hover:border-accent/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent; }
+  .tag { @apply inline-block text-[10px] rounded px-1.5 py-0.5 bg-slate-100 text-slate-600 font-semibold; }
+  .tag-pending { @apply bg-amber-100 text-amber-800; }
+  .hint { @apply text-[11px] text-muted mt-1; }
+  .box-bad { @apply rounded-md border border-red-200 bg-red-50 text-bad px-3 py-2 text-xs; }
+  .box-warn { @apply rounded-md border border-amber-200 bg-amber-50 text-warn px-3 py-2 text-xs; }
+  .box-good { @apply rounded-md border border-green-200 bg-green-50 text-good px-3 py-2 text-xs; }
+  .box-info { @apply rounded-md border border-slate-200 bg-slate-50 text-slate-700 px-3 py-2 text-xs; }
+}
+
+/* Marca de compás resaltado sobre la partitura */
+.measure-flash { position: absolute; pointer-events: none; border: 2px solid #a43b3b; background: rgba(164,59,59,.10); border-radius: 4px; transition: opacity .3s; }
+.score-host svg { max-width: none; }
+.syl-stress { @apply font-bold text-accent underline decoration-2 underline-offset-2; }
+
+@media print {
+  @page { margin: 12mm; }
+  html, body, #root { height: auto; background: #fff; }
+  header, [data-testid="toast"], section[aria-label="Parámetros"] { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  main > div { display: block !important; }
+  section[aria-label="Resultado"] > :not(:has([data-testid="score-wrap"])) { display: none !important; }
+  .panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .panel-title, .panel > .mt-3, .box-bad { display: none !important; }
+  [data-testid="score-wrap"] { max-height: none !important; overflow: visible !important; border: 0 !important; }
+  .measure-flash { display: none; }
+}
